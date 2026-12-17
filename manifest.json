@@ -1,0 +1,146 @@
+{
+  "manifest_version": 3,
+  "name": "PinVault — Pinterest, Instagram & YouTube Downloader",
+  "version": "3.4.14",
+  "description": "Download Instagram Reels, posts, Pinterest images and videos, and YouTube videos or playlists in your preferred quality.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "downloads",
+    "webRequest",
+    "storage",
+    "offscreen",
+    "scripting",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "*://*.pinterest.com/*",
+    "*://pinterest.com/*",
+    "*://*.pinterest.co.uk/*",
+    "*://*.pinterest.ca/*",
+    "*://*.pinterest.de/*",
+    "*://*.pinterest.fr/*",
+    "*://*.pinterest.es/*",
+    "*://*.pinterest.it/*",
+    "*://*.pinterest.jp/*",
+    "*://*.pinterest.com.au/*",
+    "*://*.pinterest.ph/*",
+    "*://*.pinterest.pt/*",
+    "*://*.pinterest.at/*",
+    "*://*.pinterest.ch/*",
+    "*://*.pinterest.cl/*",
+    "*://*.pinterest.co.kr/*",
+    "*://*.pinterest.com.mx/*",
+    "*://*.pinterest.dk/*",
+    "*://*.pinterest.ie/*",
+    "*://*.pinterest.nz/*",
+    "*://*.pinterest.ru/*",
+    "*://*.pinterest.se/*",
+    "*://*.pinterest.ro/*",
+    "*://*.pinterest.nl/*",
+    "*://*.pinterest.pl/*",
+    "*://*.pinterest.com.br/*",
+    "*://*.pinimg.com/*",
+    "*://*.youtube.com/*",
+    "*://youtube.com/*",
+    "*://youtu.be/*",
+    "*://*.youtube-nocookie.com/*",
+    "*://*.googlevideo.com/*",
+    "*://*.ytimg.com/*",
+    "*://youtubei.googleapis.com/*",
+    "https://www.instagram.com/*",
+    "https://instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.pinterest.com/*",
+        "*://pinterest.com/*",
+        "*://*.pinterest.co.uk/*",
+        "*://*.pinterest.ca/*",
+        "*://*.pinterest.de/*",
+        "*://*.pinterest.fr/*",
+        "*://*.pinterest.es/*",
+        "*://*.pinterest.it/*",
+        "*://*.pinterest.jp/*",
+        "*://*.pinterest.com.au/*",
+        "*://*.pinterest.ph/*",
+        "*://*.pinterest.pt/*",
+        "*://*.pinterest.at/*",
+        "*://*.pinterest.ch/*",
+        "*://*.pinterest.cl/*",
+        "*://*.pinterest.co.kr/*",
+        "*://*.pinterest.com.mx/*",
+        "*://*.pinterest.dk/*",
+        "*://*.pinterest.ie/*",
+        "*://*.pinterest.nz/*",
+        "*://*.pinterest.ru/*",
+        "*://*.pinterest.se/*",
+        "*://*.pinterest.ro/*",
+        "*://*.pinterest.nl/*",
+        "*://*.pinterest.pl/*",
+        "*://*.pinterest.com.br/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "lib/hls.min.js",
+        "hover-preview.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "js": [
+        "yt-keys.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://instagram.com/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "hover-preview.js",
+        "instagram.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "sandbox": {
+    "pages": [
+      "sandbox.html"
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "action": {
+    "default_title": "PinVault — Pinterest, Instagram & YouTube Downloader",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

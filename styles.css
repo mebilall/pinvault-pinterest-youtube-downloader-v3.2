@@ -1,0 +1,121 @@
+/* PinVault — Floating Download Button & Toast Styles */
+
+#pinvault-floating-btn.pinvault-dl-btn {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  appearance: none !important;
+  border: none !important;
+  border-radius: 50% !important;
+  /* Light switcher glass, with the two translucent layers combined. */
+  background: rgb(187 187 188 / 36%) !important;
+  color: #224 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  -webkit-backdrop-filter: blur(8px) saturate(150%) contrast(74%) brightness(115%) !important;
+  backdrop-filter: blur(8px) saturate(150%) contrast(74%) brightness(115%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 10%),
+    inset 1.4px 1.8px 0 -1px rgb(255 255 255 / 90%),
+    inset -1.5px -1.5px 0 -1px rgb(255 255 255 / 80%),
+    inset -2px -5px 1px -4px rgb(255 255 255 / 60%),
+    inset -.3px -.8px 3px rgb(0 0 0 / 12%),
+    inset -1px 2px 0 -1.5px rgb(0 0 0 / 20%),
+    inset 0 2px 3px -1.5px rgb(0 0 0 / 20%),
+    inset 1px -4px 1px -2.5px rgb(0 0 0 / 10%),
+    0 1px 4px rgb(0 0 0 / 10%),
+    0 4px 10px rgb(0 0 0 / 8%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.92) !important;
+  /* Never transition top or left so repositioning never shakes */
+  transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: scale(1) !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn > svg {
+  color: inherit !important;
+  filter: drop-shadow(0 .5px .6px rgb(255 255 255 / 78%)) !important;
+  transition: scale 200ms cubic-bezier(.5,0,0,1), color 160ms ease !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn:hover {
+  background-color: rgb(242 247 255 / 48%) !important;
+  color: #0052f5 !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn:hover > svg {
+  scale: 1.15 !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn:active > svg {
+  scale: .96 !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-busy {
+  background-color: rgb(219 230 255 / 55%) !important;
+  color: #173b92 !important;
+  cursor: wait !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-done {
+  background-color: rgb(175 250 214 / 66%) !important;
+  color: #005636 !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-err {
+  background-color: rgb(255 190 198 / 68%) !important;
+  color: #930e24 !important;
+}
+
+#pinvault-floating-btn .pinvault-spin {
+  animation: pinvault-rotate 0.8s linear infinite !important;
+}
+
+@keyframes pinvault-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#pinvault-toast.pinvault-toast {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(12px) !important;
+  z-index: 2147483647 !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  background: rgba(17, 24, 39, 0.94) !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+#pinvault-toast.pinvault-toast.show {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+#pinvault-toast.pinvault-toast.pinvault-toast-err {
+  background: rgba(185, 28, 28, 0.96) !important;
+}
